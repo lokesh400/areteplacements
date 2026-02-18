@@ -1,0 +1,118 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- Primary Meta Tags -->
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' - Arete Placements' : 'Arete Placements - HR Recruitment & Job Posting Platform' %></title>
+  <meta name="title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle + ' - Arete Placements' : 'Arete Placements - HR Recruitment & Job Posting Platform' %>">
+  <meta name="description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : 'Professional HR recruitment platform connecting top talent with leading companies. Post jobs, manage applications, and find your dream career with Arete Placements.' %>">
+  <meta name="keywords" content="job recruitment, job posting, HR platform, career opportunities, employment, job search, hiring platform, recruitment business, job board, talent acquisition, recruiting">
+  <meta name="author" content="Arete Placements">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <meta name="revisit-after" content="7 days">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<%= typeof pageUrl !== 'undefined' ? pageUrl : 'https://areteplacements.com/' %>">
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle + ' - Arete Placements' : 'Arete Placements - HR Recruitment & Job Posting Platform' %>">
+  <meta property="og:description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : 'Professional HR recruitment platform connecting top talent with leading companies.' %>">
+  <meta property="og:image" content="<%= typeof pageImage !== 'undefined' ? pageImage : '/images/og-image.jpg' %>">
+  <meta property="og:site_name" content="Arete Placements">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="<%= typeof pageUrl !== 'undefined' ? pageUrl : 'https://areteplacements.com/' %>">
+  <meta property="twitter:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle + ' - Arete Placements' : 'Arete Placements - HR Recruitment & Job Posting Platform' %>">
+  <meta property="twitter:description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : 'Professional HR recruitment platform connecting top talent with leading companies.' %>">
+  <meta property="twitter:image" content="<%= typeof pageImage !== 'undefined' ? pageImage : '/images/twitter-image.jpg' %>">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="<%= typeof pageUrl !== 'undefined' ? pageUrl : 'https://areteplacements.com/' %>">
+  
+  <!-- Stylesheets -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <!-- Structured Data / JSON-LD for Homepage -->
+  <% if (typeof isHomePage !== 'undefined' && isHomePage) { %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Arete Placements",
+    "description": "Professional HR recruitment platform connecting talented candidates with leading companies",
+    "url": "https://areteplacements.com",
+    "logo": "https://areteplacements.com/images/logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Customer Service",
+      "email": "contact@areteplacements.com"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/areteplacements",
+      "https://twitter.com/areteplacements",
+      "https://www.facebook.com/areteplacements"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Arete Placements",
+    "url": "https://areteplacements.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://areteplacements.com/jobs?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <% } %>
+  
+  <!-- Job Posting Structured Data -->
+  <% if (typeof job !== 'undefined' && job) { %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "<%= job.title %>",
+    "description": "<%= job.description.replace(/"/g, '\\"') %>",
+    "datePosted": "<%= job.createdAt %>",
+    "validThrough": "<%= job.deadline || '' %>",
+    "employmentType": "<%= job.jobType.toUpperCase() %>",
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "<%= job.company ? job.company.name : 'Company' %>",
+      "sameAs": "<%= job.company && job.company.website ? job.company.website : '' %>"
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "<%= job.location %>"
+      }
+    }
+    <% if (job.salary && (job.salary.min || job.salary.max)) { %>
+    ,"baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "USD",
+      "value": {
+        "@type": "QuantitativeValue",
+        "minValue": <%= job.salary.min || 0 %>,
+        "maxValue": <%= job.salary.max || 0 %>,
+        "unitText": "YEAR"
+      }
+    }
+    <% } %>
+  }
+  </script>
+  <% } %>
+</head>

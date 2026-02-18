@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Job - Arete Placements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+  <%- include('../partials/navbar') %>
+  <%- include('../partials/flash') %>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-lg shadow p-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-8">Edit Job</h1>
+      
+      <form action="/jobs/<%= job._id %>/edit" method="POST" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Job Title *</label>
+            <input type="text" name="title" value="<%= job.title %>" required
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Company *</label>
+            <select name="company" required
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+              <% companies.forEach(company => { %>
+                <option value="<%= company._id %>" <%= company._id.toString() === job.company._id.toString() ? 'selected' : '' %>>
+                  <%= company.name %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Job Type *</label>
+            <select name="jobType" required
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+              <option value="Full-time" <%= job.jobType === 'Full-time' ? 'selected' : '' %>>Full-time</option>
+              <option value="Part-time" <%= job.jobType === 'Part-time' ? 'selected' : '' %>>Part-time</option>
+              <option value="Contract" <%= job.jobType === 'Contract' ? 'selected' : '' %>>Contract</option>
+              <option value="Internship" <%= job.jobType === 'Internship' ? 'selected' : '' %>>Internship</option>
+              <option value="Freelance" <%= job.jobType === 'Freelance' ? 'selected' : '' %>>Freelance</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Experience Level *</label>
+            <select name="experienceLevel" required
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+              <option value="Entry Level" <%= job.experienceLevel === 'Entry Level' ? 'selected' : '' %>>Entry Level</option>
+              <option value="Mid Level" <%= job.experienceLevel === 'Mid Level' ? 'selected' : '' %>>Mid Level</option>
+              <option value="Senior Level" <%= job.experienceLevel === 'Senior Level' ? 'selected' : '' %>>Senior Level</option>
+              <option value="Executive" <%= job.experienceLevel === 'Executive' ? 'selected' : '' %>>Executive</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+            <input type="text" name="location" value="<%= job.location %>" required
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Number of Positions *</label>
+            <input type="number" name="positions" value="<%= job.positions %>" min="1" required
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Salary Min (USD)</label>
+            <input type="number" name="salaryMin" value="<%= job.salary.min || '' %>"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Salary Max (USD)</label>
+            <input type="number" name="salaryMax" value="<%= job.salary.max || '' %>"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Application Deadline</label>
+            <input type="date" name="deadline" value="<%= job.deadline ? new Date(job.deadline).toISOString().split('T')[0] : '' %>"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+            <select name="status"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+              <option value="active" <%= job.status === 'active' ? 'selected' : '' %>>Active</option>
+              <option value="closed" <%= job.status === 'closed' ? 'selected' : '' %>>Closed</option>
+              <option value="on-hold" <%= job.status === 'on-hold' ? 'selected' : '' %>>On Hold</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="flex items-center">
+              <input type="checkbox" name="remoteAvailable" <%= job.remoteAvailable ? 'checked' : '' %> class="mr-2">
+              <span class="text-sm font-medium text-gray-700">Remote work available</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+          <textarea name="description" rows="6" required
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"><%= job.description %></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Requirements (one per line)</label>
+          <textarea name="requirements" rows="5"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"><%= job.requirements.join('\n') %></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Responsibilities (one per line)</label>
+          <textarea name="responsibilities" rows="5"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"><%= job.responsibilities.join('\n') %></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Skills (comma separated)</label>
+          <input type="text" name="skills" value="<%= job.skills.join(', ') %>"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Benefits (one per line)</label>
+          <textarea name="benefits" rows="4"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"><%= job.benefits.join('\n') %></textarea>
+        </div>
+
+        <div class="flex justify-between">
+          <form action="/jobs/<%= job._id %>/delete" method="POST">
+            <button type="submit" onclick="return confirm('Are you sure you want to delete this job?')" 
+              class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 font-semibold">
+              <i class="fas fa-trash mr-2"></i> Delete Job
+            </button>
+          </form>
+
+          <div class="flex gap-4">
+            <a href="/jobs/<%= job._id %>" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400">
+              Cancel
+            </a>
+            <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 font-semibold">
+              <i class="fas fa-save mr-2"></i> Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

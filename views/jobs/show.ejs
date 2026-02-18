@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { 
+  pageTitle: job.title + ' at ' + (job.company ? job.company.name : 'Company'), 
+  pageDescription: job.description.substring(0, 155),
+  pageUrl: 'https://areteplacements.com/jobs/' + job._id,
+  job: job
+}) %>
+<body class="bg-gray-50">
+  <%- include('../partials/navbar') %>
+  <%- include('../partials/flash') %>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <!-- Header -->
+      <div class="border-b pb-6 mb-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= job.title %></h1>
+            <div class="space-y-2">
+              <p class="text-xl text-gray-700">
+                <i class="fas fa-building mr-2"></i>
+                <a href="/companies/<%= job.company._id %>" class="hover:text-indigo-600"><%= job.company.name %></a>
+              </p>
+              <p class="text-gray-600">
+                <i class="fas fa-map-marker-alt mr-2"></i><%= job.location %>
+                <% if (job.remoteAvailable) { %>
+                  <span class="ml-2 bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Remote Available</span>
+                <% } %>
+              </p>
+            </div>
+          </div>
+          <% if (isAuthenticated && currentUser.role === 'candidate') { %>
+            <% if (!hasApplied) { %>
+              <a href="/applications/apply/<%= job._id %>" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 font-semibold">
+                <i class="fas fa-paper-plane mr-2"></i> Apply Now
+              </a>
+            <% } else { %>
+              <button disabled class="bg-gray-400 text-white px-6 py-3 rounded-lg cursor-not-allowed">
+                <i class="fas fa-check mr-2"></i> Already Applied
+              </button>
+            <% } %>
+          <% } else if (isAuthenticated && (currentUser.role === 'admin' || (currentUser.role === 'worker' && job.postedBy._id.toString() === currentUser._id.toString()))) { %>
+            <div class="flex gap-2">
+              <a href="/jobs/<%= job._id %>/edit" class="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700">
+                <i class="fas fa-edit"></i> Edit
+              </a>
+              <a href="/applications/job/<%= job._id %>" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                <i class="fas fa-users"></i> Applications (<%= job.applicationsCount %>)
+              </a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Job Details -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="bg-gray-50 p-4 rounded-lg">
+          <p class="text-sm text-gray-600 mb-1">Job Type</p>
+          <p class="font-semibold text-gray-900"><%= job.jobType %></p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg">
+          <p class="text-sm text-gray-600 mb-1">Experience Level</p>
+          <p class="font-semibold text-gray-900"><%= job.experienceLevel %></p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg">
+          <p class="text-sm text-gray-600 mb-1">Positions</p>
+          <p class="font-semibold text-gray-900"><%= job.positions %> opening<%= job.positions > 1 ? 's' : '' %></p>
+        </div>
+      </div>
+
+      <% if (job.salary && job.salary.min && job.salary.max) { %>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-2">Salary Range</h2>
+          <p class="text-lg text-gray-700">
+            <%= job.salary.currency %> <%= job.salary.min.toLocaleString() %> - <%= job.salary.max.toLocaleString() %> per year
+          </p>
+        </div>
+      <% } %>
+
+      <!-- Description -->
+      <div class="mb-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Job Description</h2>
+        <p class="text-gray-700 whitespace-pre-line"><%= job.description %></p>
+      </div>
+
+      <!-- Requirements -->
+      <% if (job.requirements && job.requirements.length > 0) { %>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Requirements</h2>
+          <ul class="list-disc list-inside space-y-2 text-gray-700">
+            <% job.requirements.forEach(req => { %>
+              <li><%= req %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% } %>
+
+      <!-- Responsibilities -->
+      <% if (job.responsibilities && job.responsibilities.length > 0) { %>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Responsibilities</h2>
+          <ul class="list-disc list-inside space-y-2 text-gray-700">
+            <% job.responsibilities.forEach(resp => { %>
+              <li><%= resp %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% } %>
+
+      <!-- Skills -->
+      <% if (job.skills && job.skills.length > 0) { %>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Required Skills</h2>
+          <div class="flex flex-wrap gap-2">
+            <% job.skills.forEach(skill => { %>
+              <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm"><%= skill %></span>
+            <% }); %>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Benefits -->
+      <% if (job.benefits && job.benefits.length > 0) { %>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Benefits</h2>
+          <ul class="list-disc list-inside space-y-2 text-gray-700">
+            <% job.benefits.forEach(benefit => { %>
+              <li><%= benefit %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% } %>
+
+      <!-- Footer Info -->
+      <div class="border-t pt-6 mt-6">
+        <div class="flex justify-between text-sm text-gray-500">
+          <span><i class="fas fa-eye mr-1"></i> <%= job.views %> views</span>
+          <span><i class="fas fa-users mr-1"></i> <%= job.applicationsCount %> applicants</span>
+          <span><i class="fas fa-calendar mr-1"></i> Posted <%= new Date(job.createdAt).toLocaleDateString() %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

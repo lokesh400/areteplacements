@@ -1,0 +1,21 @@
+# Arete Placements - Robots.txt
+User-agent: *
+Allow: /
+Allow: /jobs
+Allow: /jobs/*
+Allow: /companies
+Allow: /companies/*
+Allow: /auth/login
+Allow: /auth/register
+
+# Disallow private areas
+Disallow: /dashboard
+Disallow: /applications
+Disallow: /auth/logout
+Disallow: /profile
+
+# Sitemap location
+Sitemap: https://areteplacements.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 10

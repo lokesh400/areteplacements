@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error - Arete Placements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+  <%- include('partials/navbar') %>
+
+  <div class="min-h-screen flex items-center justify-center px-4">
+    <div class="text-center">
+      <i class="fas fa-exclamation-circle text-8xl text-red-500 mb-6"></i>
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Something went wrong</h1>
+      <p class="text-gray-600 mb-2"><%= message %></p>
+      <% if (error && error.stack) { %>
+        <pre class="bg-gray-100 p-4 rounded text-left text-sm overflow-auto max-w-2xl mx-auto mt-4">
+          <%= error.stack %>
+        </pre>
+      <% } %>
+      <div class="mt-8">
+        <a href="/" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 inline-block">
+          <i class="fas fa-home mr-2"></i> Go Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

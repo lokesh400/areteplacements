@@ -1,0 +1,164 @@
+<footer class="bg-gray-900 text-white mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+      <!-- Company Info -->
+      <div class="lg:col-span-2">
+        <h3 class="text-2xl font-bold mb-4 text-indigo-400">
+          <i class="fas fa-briefcase mr-2"></i>Arete Placements
+        </h3>
+        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+          Your premier HR recruitment platform connecting top talent with leading companies. 
+          We specialize in creating perfect matches between professionals and opportunities.
+        </p>
+        <div class="space-y-3 text-sm">
+          <a href="mailto:contact@areteplacements.com" class="flex items-center text-gray-400 hover:text-white transition">
+            <i class="fas fa-envelope mr-3 text-indigo-400"></i>
+            contact@areteplacements.com
+          </a>
+          <a href="tel:+1234567890" class="flex items-center text-gray-400 hover:text-white transition">
+            <i class="fas fa-phone mr-3 text-indigo-400"></i>
+            +1 (234) 567-890
+          </a>
+          <div class="flex items-start text-gray-400">
+            <i class="fas fa-map-marker-alt mr-3 text-indigo-400 mt-1"></i>
+            <span>123 Business Avenue<br>Suite 456, City, State 12345</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- For Job Seekers -->
+      <div>
+        <h4 class="font-bold mb-4 text-lg">For Job Seekers</h4>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a href="/jobs" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-search text-indigo-400 mr-2 text-xs"></i> Browse Jobs
+            </a>
+          </li>
+          <li>
+            <a href="/companies" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-building text-indigo-400 mr-2 text-xs"></i> Companies
+            </a>
+          </li>
+          <li>
+            <a href="/auth/register" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-user-plus text-indigo-400 mr-2 text-xs"></i> Create Account
+            </a>
+          </li>
+          <li>
+            <a href="/auth/login" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-sign-in-alt text-indigo-400 mr-2 text-xs"></i> Login
+            </a>
+          </li>
+          <li>
+            <a href="/dashboard" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-chart-line text-indigo-400 mr-2 text-xs"></i> My Applications
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- For Employers -->
+      <div>
+        <h4 class="font-bold mb-4 text-lg">For Employers</h4>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a href="/auth/register" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-pencil-alt text-indigo-400 mr-2 text-xs"></i> Post a Job
+            </a>
+          </li>
+          <li>
+            <a href="/dashboard" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-tachometer-alt text-indigo-400 mr-2 text-xs"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="/companies/new/create" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-plus-circle text-indigo-400 mr-2 text-xs"></i> Add Company
+            </a>
+          </li>
+          <li>
+            <a href="/applications" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-users text-indigo-400 mr-2 text-xs"></i> Manage Applications
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Resources -->
+      <div>
+        <h4 class="font-bold mb-4 text-lg">Resources</h4>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a href="/" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-question-circle text-indigo-400 mr-2 text-xs"></i> About Us
+            </a>
+          </li>
+          <li>
+            <a href="/" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-info-circle text-indigo-400 mr-2 text-xs"></i> How It Works
+            </a>
+          </li>
+          <li>
+            <a href="/" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-shield-alt text-indigo-400 mr-2 text-xs"></i> Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="/" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-file-contract text-indigo-400 mr-2 text-xs"></i> Terms of Service
+            </a>
+          </li>
+          <li>
+            <a href="/" class="text-gray-400 hover:text-white transition flex items-center">
+              <i class="fas fa-envelope text-indigo-400 mr-2 text-xs"></i> Contact Us
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Social Media & Copyright -->
+    <div class="border-t border-gray-800 mt-12 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div class="text-gray-400 text-sm">
+          <p>&copy; <%= new Date().getFullYear() %> Arete Placements. All rights reserved.</p>
+          <p class="mt-1 text-xs">Made with <i class="fas fa-heart text-red-500"></i> for connecting talent with opportunity</p>
+        </div>
+        
+        <!-- Social Media Links -->
+        <div class="flex items-center space-x-6">
+          <span class="text-gray-500 text-sm">Follow Us:</span>
+          <a href="https://facebook.com/areteplacements" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-gray-400 hover:text-white transition transform hover:scale-110" 
+             aria-label="Facebook">
+            <i class="fab fa-facebook text-2xl"></i>
+          </a>
+          <a href="https://twitter.com/areteplacements" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-gray-400 hover:text-white transition transform hover:scale-110" 
+             aria-label="Twitter">
+            <i class="fab fa-twitter text-2xl"></i>
+          </a>
+          <a href="https://linkedin.com/company/areteplacements" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-gray-400 hover:text-white transition transform hover:scale-110" 
+             aria-label="LinkedIn">
+            <i class="fab fa-linkedin text-2xl"></i>
+          </a>
+          <a href="https://instagram.com/areteplacements" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-gray-400 hover:text-white transition transform hover:scale-110" 
+             aria-label="Instagram">
+            <i class="fab fa-instagram text-2xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

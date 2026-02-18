@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Details - Arete Placements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+  <%- include('../partials/navbar') %>
+  <%- include('../partials/flash') %>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-6">Application Details</h1>
+
+      <!-- Job Info -->
+      <div class="bg-gray-50 rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-3">Position Applied For</h2>
+        <h3 class="text-2xl font-bold text-indigo-600 mb-2">
+          <a href="/jobs/<%= application.job._id %>"><%= application.job.title %></a>
+        </h3>
+        <p class="text-gray-700">
+          <i class="fas fa-building mr-2"></i><%= application.job.company.name %>
+        </p>
+        <p class="text-gray-600">
+          <i class="fas fa-map-marker-alt mr-2"></i><%= application.job.location %>
+        </p>
+      </div>
+
+      <!-- Candidate Info -->
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Candidate Information</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-sm text-gray-600">Name</p>
+            <p class="text-lg font-medium text-gray-900"><%= application.candidate.fullName %></p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">Email</p>
+            <p class="text-lg font-medium text-gray-900"><%= application.candidate.email %></p>
+          </div>
+          <% if (application.candidate.phone) { %>
+            <div>
+              <p class="text-sm text-gray-600">Phone</p>
+              <p class="text-lg font-medium text-gray-900"><%= application.candidate.phone %></p>
+            </div>
+          <% } %>
+          <% if (application.candidate.location) { %>
+            <div>
+              <p class="text-sm text-gray-600">Location</p>
+              <p class="text-lg font-medium text-gray-900"><%= application.candidate.location %></p>
+            </div>
+          <% } %>
+          <% if (application.candidate.experience) { %>
+            <div>
+              <p class="text-sm text-gray-600">Experience</p>
+              <p class="text-lg font-medium text-gray-900"><%= application.candidate.experience %> years</p>
+            </div>
+          <% } %>
+          <% if (application.candidate.education) { %>
+            <div>
+              <p class="text-sm text-gray-600">Education</p>
+              <p class="text-lg font-medium text-gray-900"><%= application.candidate.education %></p>
+            </div>
+          <% } %>
+        </div>
+
+        <% if (application.candidate.skills && application.candidate.skills.length > 0) { %>
+          <div class="mt-4">
+            <p class="text-sm text-gray-600 mb-2">Skills</p>
+            <div class="flex flex-wrap gap-2">
+              <% application.candidate.skills.forEach(skill => { %>
+                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm"><%= skill %></span>
+              <% }); %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Cover Letter -->
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-3">Cover Letter</h2>
+        <div class="bg-gray-50 rounded-lg p-6">
+          <p class="text-gray-700 whitespace-pre-line"><%= application.coverLetter %></p>
+        </div>
+      </div>
+
+      <!-- Resume -->
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-3">Resume</h2>
+        <a href="<%= application.resume %>" target="_blank" class="inline-flex items-center bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+          <i class="fas fa-file-pdf mr-2 text-xl"></i>
+          <span>View Resume</span>
+        </a>
+      </div>
+
+      <!-- Status Update Form -->
+      <div class="border-t pt-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Update Application Status</h2>
+        <form action="/applications/<%= application._id %>/update-status" method="POST" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+              <select name="status" required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="submitted" <%= application.status === 'submitted' ? 'selected' : '' %>>Submitted</option>
+                <option value="reviewing" <%= application.status === 'reviewing' ? 'selected' : '' %>>Reviewing</option>
+                <option value="shortlisted" <%= application.status === 'shortlisted' ? 'selected' : '' %>>Shortlisted</option>
+                <option value="interview" <%= application.status === 'interview' ? 'selected' : '' %>>Interview</option>
+                <option value="rejected" <%= application.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+                <option value="accepted" <%= application.status === 'accepted' ? 'selected' : '' %>>Accepted</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Applied Date</label>
+              <input type="text" value="<%= new Date(application.createdAt).toLocaleDateString() %>" disabled
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Notes</label>
+            <textarea name="notes" rows="4"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              placeholder="Add internal notes about this application..."><%= application.notes || '' %></textarea>
+          </div>
+
+          <div class="flex justify-end gap-4">
+            <a href="/applications/job/<%= application.job._id %>" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400">
+              Back to Applications
+            </a>
+            <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 font-semibold">
+              <i class="fas fa-save mr-2"></i> Update Status
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>
